@@ -2,16 +2,28 @@ import React from 'react';
 import { getStatusLabel, getStatusColor } from '../../utils/helpers';
 
 const StatusBadge = ({ status }) => {
+  const color = getStatusColor(status);
   return (
     <span style={{
-      backgroundColor: getStatusColor(status) + '20',
-      color:           getStatusColor(status),
-      padding:         '4px 10px',
+      display:         'inline-flex',
+      alignItems:      'center',
+      gap:             '5px',
+      backgroundColor: color + '15',
+      color:           color,
+      padding:         '5px 12px',
       borderRadius:    '20px',
       fontSize:        '12px',
-      fontWeight:      '600',
-      border:          `1px solid ${getStatusColor(status)}40`,
+      fontWeight:      '700',
+      border:          `1px solid ${color}30`,
+      whiteSpace:      'nowrap',
     }}>
+      <span style={{
+        width:           '6px',
+        height:          '6px',
+        borderRadius:    '50%',
+        backgroundColor: color,
+        flexShrink:      0,
+      }} />
       {getStatusLabel(status)}
     </span>
   );

@@ -2,6 +2,13 @@ import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { registerAPI } from '../../api/authAPI';
 
+const ROLES = [
+  { value: 'driver',    label: '🚗 Жолооч',              desc: 'Осол бүртгэх, нэхэмжлэл гаргах' },
+  { value: 'police',    label: '👮 Цагдаа',              desc: 'Осол шалгах, баталгаажуулах' },
+  { value: 'assessor',  label: '📋 Үнэлгээний газар',    desc: 'Хохирлын дүн тооцоолох' },
+  { value: 'insurance', label: '🏦 Даатгалын ажилтан',   desc: 'Нэхэмжлэл шийдвэрлэх' },
+];
+
 const Register = () => {
   const [form,    setForm]    = useState({
     firstName: '', lastName: '', email: '', phone: '',
@@ -30,103 +37,149 @@ const Register = () => {
   };
 
   return (
-    <div style={styles.container}>
-      <div style={styles.card}>
-        <h2 style={styles.title}>🚗 Ослын Платформ</h2>
-        <h3 style={styles.subtitle}>Бүртгүүлэх</h3>
+    <div style={styles.page}>
+      <div style={styles.left}>
+        <div style={styles.leftContent}>
+          <div style={styles.logo}>🚗</div>
+          <h1 style={styles.heroTitle}>Шинэ бүртгэл</h1>
+          <p style={styles.heroDesc}>
+            Платформд бүртгүүлж ослын бүртгэл,
+            шийдвэрлэлтийн процессд оролцоорой.
+          </p>
+        </div>
+      </div>
 
-        {error && <div style={styles.error}>❌ {error}</div>}
+      <div style={styles.right}>
+        <div style={styles.card}>
+          <h2 style={styles.cardTitle}>Бүртгүүлэх</h2>
+          <p style={styles.cardSubtitle}>Мэдээллээ бүрэн оруулна уу</p>
 
-        <form onSubmit={handleSubmit}>
-          <div style={styles.row}>
-            <div style={styles.field}>
-              <label style={styles.label}>Овог</label>
-              <input style={styles.input} name="lastName"
-                value={form.lastName} onChange={handleChange} required />
-            </div>
-            <div style={styles.field}>
-              <label style={styles.label}>Нэр</label>
-              <input style={styles.input} name="firstName"
-                value={form.firstName} onChange={handleChange} required />
-            </div>
-          </div>
-
-          <div style={styles.field}>
-            <label style={styles.label}>И-мэйл</label>
-            <input style={styles.input} type="email" name="email"
-              value={form.email} onChange={handleChange} required />
-          </div>
-
-          <div style={styles.field}>
-            <label style={styles.label}>Утасны дугаар</label>
-            <input style={styles.input} name="phone"
-              value={form.phone} onChange={handleChange} required />
-          </div>
-
-          <div style={styles.field}>
-            <label style={styles.label}>Нууц үг</label>
-            <input style={styles.input} type="password" name="password"
-              value={form.password} onChange={handleChange} required />
-          </div>
-
-          <div style={styles.field}>
-            <label style={styles.label}>Үүрэг</label>
-            <select style={styles.input} name="role"
-              value={form.role} onChange={handleChange}>
-              <option value="driver">Жолооч</option>
-              <option value="police">Цагдаа</option>
-              <option value="assessor">Үнэлгээний газар</option>
-              <option value="insurance">Даатгалын ажилтан</option>
-            </select>
-          </div>
-
-          {form.role === 'driver' && (
-            <div style={styles.field}>
-              <label style={styles.label}>Регистрийн дугаар</label>
-              <input style={styles.input} name="nationalId"
-                value={form.nationalId} onChange={handleChange} />
-            </div>
-          )}
-          {form.role === 'police' && (
-            <div style={styles.field}>
-              <label style={styles.label}>Дэвтэрийн дугаар</label>
-              <input style={styles.input} name="badgeNumber"
-                value={form.badgeNumber} onChange={handleChange} />
-            </div>
-          )}
-          {form.role === 'insurance' && (
-            <div style={styles.field}>
-              <label style={styles.label}>Компанийн нэр</label>
-              <input style={styles.input} name="companyName"
-                value={form.companyName} onChange={handleChange} />
-            </div>
+          {error && (
+            <div style={styles.errorBox}>⚠️ {error}</div>
           )}
 
-          <button style={styles.button} type="submit" disabled={loading}>
-            {loading ? 'Бүртгэж байна...' : 'Бүртгүүлэх'}
-          </button>
-        </form>
+          <form onSubmit={handleSubmit}>
+            {/* Нэр */}
+            <div style={styles.row}>
+              <div style={styles.field}>
+                <label style={styles.label}>Овог</label>
+                <input style={styles.input} name="lastName"
+                  value={form.lastName} onChange={handleChange}
+                  placeholder="Болд" required />
+              </div>
+              <div style={styles.field}>
+                <label style={styles.label}>Нэр</label>
+                <input style={styles.input} name="firstName"
+                  value={form.firstName} onChange={handleChange}
+                  placeholder="Баатар" required />
+              </div>
+            </div>
 
-        <p style={styles.link}>
-          Бүртгэлтэй юу? <Link to="/login">Нэвтрэх</Link>
-        </p>
+            <div style={styles.field}>
+              <label style={styles.label}>И-мэйл</label>
+              <input style={styles.input} type="email" name="email"
+                value={form.email} onChange={handleChange}
+                placeholder="email@example.com" required />
+            </div>
+
+            <div style={styles.field}>
+              <label style={styles.label}>Утасны дугаар</label>
+              <input style={styles.input} name="phone"
+                value={form.phone} onChange={handleChange}
+                placeholder="99001122" required />
+            </div>
+
+            <div style={styles.field}>
+              <label style={styles.label}>Нууц үг</label>
+              <input style={styles.input} type="password" name="password"
+                value={form.password} onChange={handleChange}
+                placeholder="Хамгийн багадаа 6 тэмдэгт" required />
+            </div>
+
+            {/* Үүрэг сонгох */}
+            <div style={styles.field}>
+              <label style={styles.label}>Үүрэг сонгох</label>
+              <div style={styles.roleGrid}>
+                {ROLES.map((r) => (
+                  <div
+                    key={r.value}
+                    style={{
+                      ...styles.roleCard,
+                      ...(form.role === r.value ? styles.roleCardActive : {}),
+                    }}
+                    onClick={() => setForm({ ...form, role: r.value })}
+                  >
+                    <div style={styles.roleLabel}>{r.label}</div>
+                    <div style={styles.roleDesc}>{r.desc}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {form.role === 'driver' && (
+              <div style={styles.field}>
+                <label style={styles.label}>Регистрийн дугаар</label>
+                <input style={styles.input} name="nationalId"
+                  value={form.nationalId} onChange={handleChange}
+                  placeholder="УА12345678" />
+              </div>
+            )}
+            {form.role === 'police' && (
+              <div style={styles.field}>
+                <label style={styles.label}>Дэвтэрийн дугаар</label>
+                <input style={styles.input} name="badgeNumber"
+                  value={form.badgeNumber} onChange={handleChange}
+                  placeholder="CP-2024-001" />
+              </div>
+            )}
+            {form.role === 'insurance' && (
+              <div style={styles.field}>
+                <label style={styles.label}>Компанийн нэр</label>
+                <input style={styles.input} name="companyName"
+                  value={form.companyName} onChange={handleChange}
+                  placeholder="Монгол Даатгал ХК" />
+              </div>
+            )}
+
+            <button style={styles.btn} type="submit" disabled={loading}>
+              {loading ? '⏳ Бүртгэж байна...' : 'Бүртгүүлэх →'}
+            </button>
+          </form>
+
+          <p style={styles.loginText}>
+            Бүртгэлтэй юу?{' '}
+            <Link to="/login" style={styles.loginLink}>Нэвтрэх</Link>
+          </p>
+        </div>
       </div>
     </div>
   );
 };
 
 const styles = {
-  container: { minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', backgroundColor: '#f1f5f9' },
-  card:      { backgroundColor: '#fff', padding: '40px', borderRadius: '12px', boxShadow: '0 4px 20px rgba(0,0,0,0.1)', width: '100%', maxWidth: '440px' },
-  title:     { textAlign: 'center', color: '#1a56a0', marginBottom: '4px' },
-  subtitle:  { textAlign: 'center', color: '#475569', marginBottom: '24px', fontWeight: 'normal' },
-  error:     { backgroundColor: '#fee2e2', color: '#dc2626', padding: '10px', borderRadius: '6px', marginBottom: '16px', fontSize: '14px' },
-  row:       { display: 'flex', gap: '12px' },
-  field:     { marginBottom: '16px', flex: 1 },
-  label:     { display: 'block', marginBottom: '6px', color: '#374151', fontSize: '14px', fontWeight: '500' },
-  input:     { width: '100%', padding: '10px 12px', border: '1px solid #d1d5db', borderRadius: '6px', fontSize: '14px', outline: 'none', boxSizing: 'border-box' },
-  button:    { width: '100%', padding: '12px', backgroundColor: '#1a56a0', color: '#fff', border: 'none', borderRadius: '6px', fontSize: '16px', cursor: 'pointer', marginTop: '8px' },
-  link:      { textAlign: 'center', marginTop: '16px', fontSize: '14px', color: '#475569' },
+  page:           { minHeight: '100vh', display: 'flex' },
+  left:           { flex: 1, background: 'linear-gradient(135deg, #1a56a0 0%, #0f3460 100%)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '60px' },
+  leftContent:    { color: '#fff', maxWidth: '360px' },
+  logo:           { fontSize: '64px', marginBottom: '24px' },
+  heroTitle:      { fontSize: '36px', fontWeight: '800', marginBottom: '16px' },
+  heroDesc:       { fontSize: '16px', color: '#93c5fd', lineHeight: 1.7 },
+  right:          { width: '520px', display: 'flex', alignItems: 'center', justifyContent: 'center', backgroundColor: '#f8fafc', padding: '40px', overflowY: 'auto' },
+  card:           { width: '100%', backgroundColor: '#fff', borderRadius: '20px', padding: '40px', boxShadow: '0 10px 40px rgba(0,0,0,0.08)' },
+  cardTitle:      { fontSize: '26px', fontWeight: '700', color: '#1e293b', marginBottom: '6px' },
+  cardSubtitle:   { color: '#64748b', fontSize: '14px', marginBottom: '28px' },
+  errorBox:       { backgroundColor: '#fef2f2', color: '#dc2626', border: '1px solid #fecaca', borderRadius: '10px', padding: '12px 16px', marginBottom: '20px', fontSize: '14px' },
+  row:            { display: 'flex', gap: '12px' },
+  field:          { marginBottom: '18px', flex: 1 },
+  label:          { display: 'block', marginBottom: '7px', color: '#374151', fontSize: '13px', fontWeight: '600' },
+  input:          { width: '100%', padding: '12px 16px', border: '2px solid #e2e8f0', borderRadius: '10px', fontSize: '14px', outline: 'none', backgroundColor: '#f8fafc', boxSizing: 'border-box' },
+  roleGrid:       { display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' },
+  roleCard:       { padding: '12px', border: '2px solid #e2e8f0', borderRadius: '10px', cursor: 'pointer', transition: 'all 0.2s', backgroundColor: '#f8fafc' },
+  roleCardActive: { border: '2px solid #1a56a0', backgroundColor: '#eff6ff' },
+  roleLabel:      { fontSize: '13px', fontWeight: '600', color: '#1e293b', marginBottom: '3px' },
+  roleDesc:       { fontSize: '11px', color: '#64748b' },
+  btn:            { width: '100%', padding: '14px', background: 'linear-gradient(135deg, #1a56a0, #0f3460)', color: '#fff', border: 'none', borderRadius: '12px', fontSize: '15px', fontWeight: '700', marginTop: '8px', boxShadow: '0 4px 15px rgba(26,86,160,0.4)' },
+  loginText:      { textAlign: 'center', marginTop: '20px', color: '#64748b', fontSize: '14px' },
+  loginLink:      { color: '#1a56a0', fontWeight: '700' },
 };
 
 export default Register;
